@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Local Dummy Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f0f2f5; }
+        .login-container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); width: 300px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        #message { margin-top: 15px; text-align: center; font-weight: bold; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+<div class="login-container">
+    <h2>Complete Login</h2>
+    <input type="text" id="email" placeholder="Please enter email address">
+    <input type="password" id="password" placeholder="Please enter password">
+    <button id="loginBtn" onclick="checkLogin()">Login</button>
+    <div id="message"></div>
+</div>
+<script>
+    function checkLogin() {
+        const user = document.getElementById('email').value;
+        const pass = document.getElementById('password').value;
+        const msg = document.getElementById('message');
+        if(user === 'rakin@gmail.com' && pass === 'happy testing 26') {
+            msg.textContent = "Login Successful!";
+            msg.className = "success";
+        } else {
+            msg.textContent = "Invalid Credentials! Please try with the correct one";
+            msg.className = "error";
+        }
+    }
+</script>
+</body>
+</html>
